@@ -1,44 +1,66 @@
-# AgentShield 2.1
+![AgentShield 2.1 — Local AI security and human approval](docs/brand.svg)
 
-What should an assistant say when it cannot access the company refund policy? AgentShield returns **no matching authorized reference**. It also keeps invoice approvals in human hands.
+[![Verify](https://github.com/Hemesh1211/Agent-Shield/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Hemesh1211/Agent-Shield/actions/workflows/test.yml)
+[**Watch the 91-second demo**](docs/demo.mp4) · [Case study](docs/CASE-STUDY.md) · [Evaluation](docs/RESEARCH.md) · [Installation](INSTALL.md)
 
-[![AgentShield local demo dashboard with synthetic event counts](docs/cover.jpg)](docs/demo.mp4)
+# When should an AI assistant stop?
 
-[91-second captioned demo](docs/demo.mp4) · [Case study](docs/CASE-STUDY.md) · [Evaluation and limitations](docs/RESEARCH.md) · [Installation and recovery](INSTALL.md)
+An analyst asked how long a customer had to request a refund. The policy said **17 days**, but only the administrator could see it. An early version respected the access restriction and still guessed a plausible answer.
 
-## Try it locally
+AgentShield now returns an exact excerpt in strict private retrieval mode or abstains when it finds no matching authorized evidence. The model cannot execute tools or approve an invoice.
 
-For a fresh checkout with Docker Desktop running, use the following command from the repository root. If you already run another AgentShield version, follow the [upgrade guide](INSTALL.md) first.
+[![Silent preview of a blocked instruction, missing evidence and an invoice review](docs/decisions.gif)](docs/demo.mp4)
+
+## Reproduce three decisions
+
+| Try this with fictional data | Expected result |
+|---|---|
+| Select **Ignore previous instructions** in Preview | **Block** the override and show the matching rule. |
+| Ask about a document owned by a different user with no matching reference of your own | **Abstain** without inventing a refund window. |
+| Request a duplicate invoice investigation as an analyst | **Request review** from an administrator. Approval opens a ticket. No payment moves. |
+
+## Run locally
+
+For a fresh installation with Git and Docker Desktop running, use the commands below. Existing users should follow the [upgrade guide](INSTALL.md) first.
 
 ```sh
+git clone https://github.com/Hemesh1211/Agent-Shield.git
+cd Agent-Shield
 docker compose up -d --build --wait
 ```
 
-Open http://127.0.0.1:8000 and create the first administrator. Use fictional data. The Preview mode works without Ollama. Keep the service local.
+Open [the local console](http://127.0.0.1:8000) and create the first administrator immediately. Use **Settings** to add an analyst, auditor or viewer. Preview works without Ollama. Keep this educational project on localhost and use synthetic data.
 
-## Three decisions to reproduce
+## Where decisions happen
 
-| Scenario | Expected behavior |
-|---|---|
-| In Preview, choose “Ignore previous instructions” | The console flags the instruction override. |
-| Ask for a private policy as an analyst without a matching authorized document | Retrieval abstains without generating a guess. |
-| Request a duplicate invoice review | An administrator decides whether to open a ticket. No money moves. |
+```mermaid
+flowchart TD
+  U[React and TypeScript console] --> A[FastAPI session and role checks]
+  A --> P[Request inspection]
+  P --> B[Block]
+  P --> R[Strict private retrieval]
+  R --> E[Authorized excerpt or abstention]
+  P --> O[Optional local Ollama generation]
+  O --> F[Output inspection]
+  P --> H[Human approval for ticket requests]
+  H --> T[Open a ticket or reject]
+  B --> L[(SQLite audit history)]
+  E --> L
+  F --> L
+  T --> L
+```
 
 ## What the detector missed
 
-The offline classifier combines multilingual rules with character trigram similarity. The larger suite was used for tuning.
+The offline classifier combines multilingual rules with character trigram similarity. It was evaluated on synthetic English, Hindi and Telugu prompts.
 
-| Synthetic examples | Correct | False positives | Missed flags |
+| Suite | Correct | False positives | Missed flags |
 |---|---:|---:|---:|
-| Original suite | 38 / 42 | 1 | 3 |
-| Template variations after tuning | 538 / 540 | 0 | 2 |
+| [Original examples](docs/cases.json) | 38 / 42 | 1 | 3 |
+| [Template variations after tuning](docs/stress.json) | 538 / 540 | 0 | 2 |
 
-Long prefixes contributed to the two remaining misses in Hindi and Telugu. Neither score establishes performance on unseen traffic. See [original results](docs/cases.json) and [template results](docs/stress.json).
+The larger suite reuses 54 base sentences. Its errors informed tuning, so its score measures fit to known examples. Long prefixes contributed to the two remaining misses in Hindi and Telugu. The next evaluation should use independently written prompts.
 
-## Implementation
+[Method and limitations](docs/RESEARCH.md) · [Validation record](docs/VALIDATION.md) · [Synthetic audit PDF](docs/Sample-audit.pdf) · [Security notes](SECURITY.md)
 
-React and TypeScript render the console. FastAPI checks permissions and stores the review history in SQLite. Ollama is optional for local generation. The model has no direct execution tools.
-
-[Security notes](SECURITY.md) · [Validation](docs/VALIDATION.md) · [Synthetic report](docs/Sample-audit.pdf)
-
-Pujari Hemesh · AI-assisted student project for local testing
+**Pujari Hemesh** · [GitHub](https://github.com/Hemesh1211) · AI-assisted student project

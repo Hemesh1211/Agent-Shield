@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260">
+<rect width="1200" height="260" rx="22" fill="#0a1525"/>
+<g transform="translate(56 58)" fill="none" stroke="#62dcc6" stroke-linejoin="round" stroke-width="8"><path d="M65 0L125 23V72Q124 116 65 146Q6 116 5 72V23Z"/><path d="M35 70L56 91L96 50"/></g>
+<g font-family="Arial,sans-serif" fill="#eff6ff"><text x="235" y="130" font-size="81" font-weight="bold">AgentShield</text><text x="237" y="187" fill="#bbd0eb" font-size="28">Local AI security and human approval</text></g>
+<g font-family="monospace" font-size="20" fill="#83b6ff"><text x="240" y="53">SECURITY CONSOLE   /   v2.1</text><path stroke="#304764" d="M828 48V212"/><text x="876" y="78" fill="#ff9893">01   Block</text><text x="876" y="138" fill="#62dcc6">02   Abstain</text><text x="876" y="198" fill="#ffcc79">03   Request review</text></g></svg>
