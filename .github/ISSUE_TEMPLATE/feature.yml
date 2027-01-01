@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to a specific workflow.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Who is affected and what are they trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How would you know the change works?
+      description: Give a fictional example and explain which roles should be allowed to use it.
+    validations:
+      required: true
