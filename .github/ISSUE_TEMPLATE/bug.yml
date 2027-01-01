@@ -1,0 +1,27 @@
+name: Bug report
+description: Report an unexpected result with a fictional example.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Keep secrets and sensitive details out of this public form. Read SECURITY.md first.
+  - type: input
+    id: environment
+    attributes:
+      label: Version, operating system and setup
+      placeholder: AgentShield 2.1, Windows 11, Docker, Preview
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce with synthetic data
+      description: Include the role, input language and selected mode.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
